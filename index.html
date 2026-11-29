@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3D Mini App Service</title>
-    <!-- ប្រើប្រាស់ FontAwesome សម្រាប់ Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -18,262 +17,114 @@
             --inset-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 80px; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding-bottom: 80px;
-        }
-
-        /* ផ្នែក Header (ម៉ឺនុយខាងលើ) */
+        /* Header */
         .header {
             background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-            box-shadow: 0 4px 15px rgba(30, 97, 235, 0.4);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 15px rgba(30, 97, 235, 0.4); position: sticky; top: 0; z-index: 100;
         }
+        .menu-btn { background: rgba(255, 255, 255, 0.2); border: none; color: white; padding: 10px 12px; border-radius: 12px; font-size: 1.2rem; cursor: pointer; }
+        .header-icons { display: flex; gap: 12px; align-items: center; }
+        .header-icons .icon-circle { width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        .header-icons img { width: 35px; height: 35px; border-radius: 50%; border: 2px solid white; }
 
-        .menu-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            padding: 10px 12px;
-            border-radius: 12px;
-            font-size: 1.2rem;
-            backdrop-filter: blur(5px);
-            cursor: pointer;
-        }
-
-        .header-icons {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .header-icons .icon-circle {
-            width: 35px;
-            height: 35px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-
-        .header-icons img {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            border: 2px solid white;
-        }
-
-        /* ផ្នែក Grid Categories (ប្រអប់សេវាកម្ម) */
+        /* Grid Categories (សល់តែ ៣) */
         .categories-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            padding: 20px;
+            grid-template-columns: repeat(3, 1fr); /* ចែកជា ៣ ជួរស្មើគ្នា */
+            gap: 12px; padding: 20px;
         }
-
         .category-card {
-            background-color: var(--card-bg);
-            padding: 15px 10px;
-            border-radius: 16px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--text-main);
-            box-shadow: var(--shadow-3d);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            background-color: var(--card-bg); padding: 15px 5px; border-radius: 16px;
+            text-align: center; font-weight: 600; font-size: 0.85rem; color: var(--text-main);
+            box-shadow: var(--shadow-3d); transition: all 0.3s ease; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
         }
-
-        .category-card:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: var(--shadow-hover);
-            color: var(--primary-blue);
-        }
-
-        /* ផ្នែក Tabs (New Order / Mass Order) */
-        .tabs-container {
-            display: flex;
-            gap: 15px;
-            padding: 0 20px;
-            margin-bottom: 20px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 12px;
-            border-radius: 12px;
-            border: none;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            box-shadow: var(--shadow-3d);
-            transition: 0.3s;
-        }
-
-        .tab-btn.active {
-            background: var(--primary-blue);
-            color: white;
-            box-shadow: 0 8px 15px rgba(30, 97, 235, 0.4);
-        }
-
-        .tab-btn.inactive {
-            background: var(--card-bg);
-            color: var(--primary-blue);
-        }
-
-        /* ផ្នែក Form (បំពេញព័ត៌មាន) */
-        .form-section {
-            padding: 0 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .input-group label {
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: #555;
-        }
-
-        /* ប្រើ 3D Inset Shadow សម្រាប់ប្រអប់វាយអក្សរ */
-        .input-field {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            background: var(--bg-color);
+        .category-card i { font-size: 1.5rem; }
+        .category-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        
+        /* ស្ទីលពេលប៊ូតុងត្រូវបានជ្រើសរើស (Active) */
+        .category-card.active {
             box-shadow: var(--inset-shadow);
-            outline: none;
-            font-size: 0.95rem;
-            transition: 0.3s;
+            color: var(--primary-blue);
+            background-color: #eef2fa;
         }
 
-        .input-field:focus {
-            box-shadow: inset 6px 6px 10px #d1d9e6, inset -6px -6px 10px #ffffff;
-            background: #fff;
-        }
+        /* Tabs */
+        .tabs-container { display: flex; gap: 15px; padding: 0 20px; margin-bottom: 20px; }
+        .tab-btn { flex: 1; padding: 12px; border-radius: 12px; border: none; font-weight: bold; font-size: 1rem; cursor: pointer; box-shadow: var(--shadow-3d); transition: 0.3s; }
+        .tab-btn.active { background: var(--primary-blue); color: white; box-shadow: 0 8px 15px rgba(30, 97, 235, 0.4); }
+        .tab-btn.inactive { background: var(--card-bg); color: var(--primary-blue); }
 
-        .select-field {
-            appearance: none;
-            background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
-            background-repeat: no-repeat;
-            background-position-x: 95%;
-            background-position-y: 50%;
-        }
+        /* Form */
+        .form-section { padding: 0 20px; display: flex; flex-direction: column; gap: 15px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; color: #555; }
+        .input-field { width: 100%; padding: 15px; border: none; border-radius: 12px; background: var(--bg-color); box-shadow: var(--inset-shadow); outline: none; font-size: 0.95rem; transition: 0.3s; }
+        .input-field:focus { box-shadow: inset 6px 6px 10px #d1d9e6, inset -6px -6px 10px #ffffff; background: #fff; }
+        .select-field { appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); background-repeat: no-repeat; background-position-x: 95%; background-position-y: 50%; }
+        .note-text { font-size: 0.8rem; color: #777; margin-top: -5px; }
 
-        .note-text {
-            font-size: 0.8rem;
-            color: #777;
-            margin-top: -5px;
-        }
-
-        /* ប៊ូតុង Chat អណ្តែត (Floating Action Button) */
-        .fab-chat {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 60px;
-            height: 60px;
-            background: var(--primary-blue);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 24px;
-            box-shadow: 0 10px 20px rgba(30, 97, 235, 0.4);
-            cursor: pointer;
-            transition: 0.3s;
-            z-index: 1000;
-        }
-
-        .fab-chat:hover {
-            transform: scale(1.1);
-        }
+        /* FAB */
+        .fab-chat { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--primary-blue); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; box-shadow: 0 10px 20px rgba(30, 97, 235, 0.4); cursor: pointer; transition: 0.3s; z-index: 1000; }
+        .fab-chat:hover { transform: scale(1.1); }
     </style>
 </head>
 <body>
 
-    <!-- ផ្នែក Header -->
+    <!-- Header -->
     <div class="header">
         <button class="menu-btn"><i class="fas fa-bars"></i></button>
         <div class="header-icons">
             <div class="icon-circle" style="color: red;"><i class="fab fa-youtube"></i></div>
             <div class="icon-circle" style="color: orange;"><i class="fas fa-coins"></i></div>
             <div class="icon-circle" style="color: #555;"><i class="fas fa-headset"></i></div>
-            <!-- អ្នកអាចដូរ Link រូបភាព Profile ខាងក្រោមបាន -->
             <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile">
         </div>
     </div>
 
-    <!-- ផ្នែក Grid Categories បែប 3D Card -->
+    <!-- Grid Categories (សល់តែ ៣ និងមាន Action ចុច) -->
     <div class="categories-grid">
-        <div class="category-card"><i class="fas fa-list" style="color: #3b82f6;"></i> Everythings</div>
-        <div class="category-card"><i class="fab fa-tiktok" style="color: black;"></i> TikTok</div>
-        <div class="category-card"><i class="fab fa-facebook" style="color: #1877f2;"></i> Facebook</div>
-        <div class="category-card"><i class="fas fa-video" style="color: #e4405f;"></i> FB Live</div>
-        <div class="category-card"><i class="fab fa-youtube" style="color: #ff0000;"></i> YouTube</div>
-        <div class="category-card"><i class="fab fa-telegram" style="color: #0088cc;"></i> Telegram</div>
+        <div class="category-card active" onclick="selectPlatform('facebook', this)">
+            <i class="fab fa-facebook" style="color: #1877f2;"></i> Facebook
+        </div>
+        <div class="category-card" onclick="selectPlatform('tiktok', this)">
+            <i class="fab fa-tiktok" style="color: black;"></i> TikTok
+        </div>
+        <div class="category-card" onclick="selectPlatform('telegram', this)">
+            <i class="fab fa-telegram" style="color: #0088cc;"></i> Telegram
+        </div>
     </div>
 
-    <!-- ផ្នែក Tabs -->
+    <!-- Tabs -->
     <div class="tabs-container">
         <button class="tab-btn active"><i class="fas fa-shopping-cart"></i> New Order</button>
         <button class="tab-btn inactive"><i class="fas fa-star"></i> Mass order</button>
     </div>
 
-    <!-- ផ្នែក Form បំពេញព័ត៌មាន (Neumorphism UI) -->
+    <!-- Form -->
     <div class="form-section">
-        
         <div class="input-group">
             <input type="text" class="input-field" placeholder="🔍 Search...">
         </div>
 
+        <!-- Dropdown សម្រាប់ Category -->
         <div class="input-group">
             <label><i class="fas fa-th-large" style="color: #3b82f6;"></i> Category</label>
-            <select class="input-field select-field">
-                <option>Facebook - Followers [ Real Account ]</option>
-                <option>TikTok - Views</option>
-                <option>Instagram - Likes</option>
+            <select id="category-select" class="input-field select-field" onchange="updateServices()">
+                <!-- Option នឹងលោតចេញតាមរយៈ JavaScript -->
             </select>
         </div>
 
+        <!-- Dropdown សម្រាប់ Service -->
         <div class="input-group">
             <label><i class="fas fa-box" style="color: #3b82f6;"></i> Service</label>
-            <select class="input-field select-field">
-                <option>16984 - Facebook - All Type Profile/Page</option>
+            <select id="service-select" class="input-field select-field">
+                <!-- Option នឹងលោតចេញតាមរយៈ JavaScript -->
             </select>
         </div>
 
@@ -289,10 +140,102 @@
         </div>
     </div>
 
-    <!-- ប៊ូតុង Chat ខាងក្រោម -->
-    <div class="fab-chat">
-        <i class="fas fa-comment-dots"></i>
-    </div>
+    <!-- FAB Chat -->
+    <div class="fab-chat"><i class="fas fa-comment-dots"></i></div>
+
+    <!-- JavaScript សម្រាប់គ្រប់គ្រងការលោត Category និង Service -->
+    <script>
+        // ទិន្នន័យគំរូសម្រាប់ Category នីមួយៗ
+        const appData = {
+            facebook: {
+                categories: [
+                    { id: 'fb_followers', name: 'Facebook - Followers [ Real Account ]' },
+                    { id: 'fb_likes', name: 'Facebook - Page/Post Likes' },
+                    { id: 'fb_views', name: 'Facebook - Video Views' }
+                ],
+                services: {
+                    fb_followers: ['16984 - Facebook - All Type Profile/Page', '16985 - VIP Real Followers (Fast)'],
+                    fb_likes: ['17001 - Cheap Post Likes', '17002 - Premium Page Likes'],
+                    fb_views: ['18001 - Video Views (High Retention)', '18002 - Reel Views']
+                }
+            },
+            tiktok: {
+                categories: [
+                    { id: 'tt_views', name: 'TikTok - Views' },
+                    { id: 'tt_followers', name: 'TikTok - Followers' }
+                ],
+                services: {
+                    tt_views: ['20001 - Super Fast Views (1M/Day)', '20002 - Organic Views'],
+                    tt_followers: ['21001 - Real Active Followers', '21002 - Cheap Followers (Bot)']
+                }
+            },
+            telegram: {
+                categories: [
+                    { id: 'tg_members', name: 'Telegram - Group/Channel Members' },
+                    { id: 'tg_views', name: 'Telegram - Post Views' }
+                ],
+                services: {
+                    tg_members: ['30001 - Global Members (No Drop)', '30002 - Targeted Country Members'],
+                    tg_views: ['31001 - Auto Views (Last 5 Posts)', '31002 - Single Post Views']
+                }
+            }
+        };
+
+        // អនុគមន៍ពេលចុចលើប៉ូតុងបណ្ដាញសង្គម
+        function selectPlatform(platform, element) {
+            // 1. លុបពណ៌ Active ពីប៊ូតុងទាំងអស់ រួចដាក់ពណ៌ Active លើប៊ូតុងដែលទើបចុច
+            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+
+            // 2. ទាញយក Category Dropdown មកបញ្ចូលទិន្នន័យ
+            const categorySelect = document.getElementById('category-select');
+            categorySelect.innerHTML = ''; // លុបទិន្នន័យចាស់ចេញ
+
+            const categories = appData[platform].categories;
+            categories.forEach(cat => {
+                let option = document.createElement('option');
+                option.value = cat.id;
+                option.textContent = cat.name;
+                categorySelect.appendChild(option);
+            });
+
+            // 3. ហៅអនុគមន៍ Update Service ដោយស្វ័យប្រវត្តិ
+            updateServices(platform);
+        }
+
+        // អនុគមន៍ពេលដូរ Category ដើម្បីលោត Service តាមនោះ
+        function updateServices(platformOverride = null) {
+            const categorySelect = document.getElementById('category-select');
+            const serviceSelect = document.getElementById('service-select');
+            serviceSelect.innerHTML = ''; // លុបទិន្នន័យចាស់ចេញ
+
+            const selectedCategoryId = categorySelect.value;
+            
+            // ស្វែងរក platform បច្ចុប្បន្នដែលកំពុង Active
+            let currentPlatform = platformOverride;
+            if (!currentPlatform) {
+                if(appData.facebook.services[selectedCategoryId]) currentPlatform = 'facebook';
+                else if(appData.tiktok.services[selectedCategoryId]) currentPlatform = 'tiktok';
+                else if(appData.telegram.services[selectedCategoryId]) currentPlatform = 'telegram';
+            }
+
+            // បញ្ចូលទិន្នន័យទៅក្នុង Service Dropdown
+            if (currentPlatform && appData[currentPlatform].services[selectedCategoryId]) {
+                const services = appData[currentPlatform].services[selectedCategoryId];
+                services.forEach(srv => {
+                    let option = document.createElement('option');
+                    option.value = srv;
+                    option.textContent = srv;
+                    serviceSelect.appendChild(option);
+                });
+            }
+        }
+
+        // ដំណើរការដំបូងពេលបើកវេបសាយ (លោត Facebook មុនគេ)
+        window.onload = () => {
+            selectPlatform('facebook', document.querySelector('.category-card'));
+        };
+    </script>
 
 </body>
 </html>
