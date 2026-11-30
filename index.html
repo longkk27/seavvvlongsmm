@@ -31,54 +31,49 @@
         .menu-btn:active { transform: scale(0.9); }
         .header-icons { display: flex; gap: 12px; align-items: center; }
         .header-icons .icon-circle { width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-        .header-icons img { width: 35px; height: 35px; border-radius: 50%; border: 2px solid white; }
+        .header-icons img { width: 35px; height: 35px; border-radius: 50%; border: 2px solid white; object-fit: cover; }
 
-        /* --- Sidebar Menu Styles (ថ្មី) --- */
-        .sidebar-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px);
-            z-index: 999; opacity: 0; pointer-events: none; transition: 0.3s ease;
-        }
+        /* Sidebar Menu */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px); z-index: 999; opacity: 0; pointer-events: none; transition: 0.3s ease; }
         .sidebar-overlay.active { opacity: 1; pointer-events: auto; }
-
-        .sidebar {
-            position: fixed; top: 0; left: 0; width: 280px; height: 100%;
-            background: var(--bg-color); z-index: 1000;
-            transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-            box-shadow: 5px 0 25px rgba(0,0,0,0.1); display: flex; flex-direction: column;
-        }
+        .sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100%; background: var(--bg-color); z-index: 1000; transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 5px 0 25px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
         .sidebar.active { transform: translateX(0); }
-
-        .sidebar-header {
-            padding: 25px 20px; display: flex; justify-content: space-between; align-items: center;
-            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
-            color: white; border-bottom-right-radius: 20px;
-        }
-        .sidebar-header h2 { font-size: 1.2rem; margin: 0; }
+        .sidebar-header { padding: 25px 20px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, var(--primary-blue), var(--light-blue)); color: white; border-bottom-right-radius: 20px; }
+        .sidebar-header h2 { font-size: 1.2rem; margin: 0; display: flex; align-items: center; gap: 10px; }
+        .sidebar-header h2 span { font-size: 0.9rem; font-weight: normal; opacity: 0.9; }
         .close-btn { background: rgba(255, 255, 255, 0.2); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
-
-        .sidebar-content { padding: 20px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
-        .sidebar-item {
-            text-decoration: none; color: var(--text-main); padding: 15px; border-radius: 12px;
-            background: var(--card-bg); box-shadow: var(--shadow-3d); display: flex; align-items: center; gap: 15px;
-            font-weight: 600; transition: all 0.3s ease; font-size: 0.95rem;
-        }
+        
+        .sidebar-content { padding: 20px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; flex-grow: 1; }
+        .sidebar-item { text-decoration: none; color: var(--text-main); padding: 15px; border-radius: 12px; background: var(--card-bg); box-shadow: var(--shadow-3d); display: flex; align-items: center; gap: 15px; font-weight: 600; transition: all 0.3s ease; font-size: 0.95rem; cursor: pointer; border: none; width: 100%; text-align: left; }
         .sidebar-item i { font-size: 1.2rem; color: var(--primary-blue); width: 25px; text-align: center; }
         .sidebar-item:active { box-shadow: var(--inset-shadow); color: var(--primary-blue); }
+        .logout-btn { background: #ffebee; color: #d32f2f; margin-top: auto; }
+        .logout-btn i { color: #d32f2f; }
 
-        /* Grid Categories */
+        /* Auth Modal (Sign in / Sign up) */
+        .auth-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 1001; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .auth-modal.active { display: flex; }
+        .auth-card { background: var(--bg-color); width: 100%; max-width: 350px; padding: 30px 20px; border-radius: 20px; box-shadow: var(--shadow-3d); position: relative; display: flex; flex-direction: column; gap: 15px; }
+        .auth-card h3 { text-align: center; color: var(--primary-blue); font-size: 1.5rem; margin-bottom: 10px; }
+        .auth-card .close-auth { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.2rem; color: #555; cursor: pointer; }
+        .auth-card input { width: 100%; padding: 15px; border: none; border-radius: 12px; background: var(--bg-color); box-shadow: var(--inset-shadow); outline: none; font-size: 0.95rem; transition: 0.3s; margin-bottom: 10px; }
+        .auth-card input:focus { box-shadow: inset 6px 6px 10px #d1d9e6, inset -6px -6px 10px #ffffff; background: #fff; }
+        .auth-btn { width: 100%; padding: 12px; border-radius: 12px; border: none; font-weight: bold; font-size: 1rem; cursor: pointer; background: var(--primary-blue); color: white; box-shadow: 0 8px 15px rgba(30, 97, 235, 0.4); transition: 0.3s; margin-top: 5px; }
+        .auth-btn:active { transform: scale(0.95); }
+        .switch-auth { text-align: center; font-size: 0.85rem; color: #555; cursor: pointer; margin-top: 10px; }
+        .switch-auth span { color: var(--primary-blue); font-weight: bold; }
+
+        /* App Main Content Elements */
         .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; }
         .category-card { background-color: var(--card-bg); padding: 15px 5px; border-radius: 16px; text-align: center; font-weight: 600; font-size: 0.85rem; color: var(--text-main); box-shadow: var(--shadow-3d); transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; }
         .category-card i { font-size: 1.5rem; }
         .category-card.active { box-shadow: var(--inset-shadow); color: var(--primary-blue); background-color: #eef2fa; }
 
-        /* Tabs */
         .tabs-container { display: flex; gap: 15px; padding: 0 20px; margin-bottom: 20px; }
         .tab-btn { flex: 1; padding: 12px; border-radius: 12px; border: none; font-weight: bold; font-size: 1rem; cursor: pointer; box-shadow: var(--shadow-3d); transition: 0.3s; }
         .tab-btn.active { background: var(--primary-blue); color: white; box-shadow: 0 8px 15px rgba(30, 97, 235, 0.4); }
         .tab-btn.inactive { background: var(--card-bg); color: var(--primary-blue); }
 
-        /* Form */
         .form-section { padding: 0 20px; display: flex; flex-direction: column; gap: 15px; }
         .input-group { display: flex; flex-direction: column; gap: 8px; }
         .input-group label { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; color: #555; }
@@ -86,8 +81,9 @@
         .select-field { appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); background-repeat: no-repeat; background-position-x: 95%; background-position-y: 50%; }
         .note-text { font-size: 0.8rem; color: #777; margin-top: -5px; }
 
-        /* FAB */
         .fab-chat { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--primary-blue); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; box-shadow: 0 10px 20px rgba(30, 97, 235, 0.4); cursor: pointer; z-index: 100; }
+        
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
@@ -95,72 +91,96 @@
     <!-- ផ្ទាំងខាងក្រោយសម្រាប់ Menu -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMenu()"></div>
 
-    <!-- Sidebar Menu ត្រេបី -->
+    <!-- Sidebar Menu -->
     <div class="sidebar" id="sidebarMenu">
         <div class="sidebar-header">
-            <h2><i class="fas fa-bars"></i> Menu</h2>
+            <h2><i class="fas fa-bars"></i> Menu <br><span id="userEmailDisplay">Guest</span></h2>
             <button class="close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
         </div>
         <div class="sidebar-content">
-            <a href="#" class="sidebar-item"><i class="fas fa-sign-in-alt"></i> Sign up & Sign in</a>
+            <!-- ប៊ូតុងនេះនឹងលាក់ពេលចូលគណនីរួច -->
+            <button class="sidebar-item" id="btnOpenAuth" onclick="openAuthModal('signin')">
+                <i class="fas fa-sign-in-alt"></i> Sign up & Sign in
+            </button>
+            
             <a href="#" class="sidebar-item"><i class="fas fa-wallet"></i> Add fund</a>
             <a href="#" class="sidebar-item"><i class="fas fa-headset"></i> Contact support</a>
-            <a href="#" class="sidebar-item"><i class="fas fa-user-shield"></i> រក្សាគណនី (Account)</a>
+            
+            <!-- ប្ដូរទៅជា Order history តាមសំណូមពរ -->
+            <a href="#" class="sidebar-item" id="btnOrderHistory">
+                <i class="fas fa-history"></i> Order history
+            </a>
+
+            <!-- ប៊ូតុង Log out លោតចេញតែពេលបាន Sign in រួច -->
+            <button class="sidebar-item logout-btn hidden" id="btnLogout" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> Log out
+            </button>
+        </div>
+    </div>
+
+    <!-- Auth Modal (ផ្ទាំងចុះឈ្មោះ/ចូលគណនី) -->
+    <div class="auth-modal" id="authModal">
+        <!-- ផ្ទាំង Sign In -->
+        <div class="auth-card" id="signInCard">
+            <button class="close-auth" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+            <h3>Sign In</h3>
+            <input type="email" id="loginEmail" placeholder="Gmail">
+            <input type="password" id="loginPass" placeholder="Password">
+            <button class="auth-btn" onclick="processSignIn()">Sign In</button>
+            <p class="switch-auth" onclick="switchAuthView('signup')">Don't have an account? <span>Sign Up</span></p>
+        </div>
+
+        <!-- ផ្ទាំង Sign Up -->
+        <div class="auth-card hidden" id="signUpCard">
+            <button class="close-auth" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+            <h3>Sign Up</h3>
+            <input type="email" id="regEmail" placeholder="Gmail (e.g. example885@gmail.com)">
+            <input type="password" id="regPass" placeholder="Password (e.g. example KH788@)">
+            <input type="password" id="regConfirmPass" placeholder="Confirm Password">
+            <button class="auth-btn" onclick="processSignUp()">Create Account</button>
+            <p class="switch-auth" onclick="switchAuthView('signin')">Already have an account? <span>Sign In</span></p>
         </div>
     </div>
 
     <!-- Header -->
     <div class="header">
-        <!-- បន្ថែម onclick="toggleMenu()" ដើម្បីបើក Menu -->
         <button class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
         <div class="header-icons">
             <div class="icon-circle" style="color: red;"><i class="fab fa-youtube"></i></div>
             <div class="icon-circle" style="color: orange;"><i class="fas fa-coins"></i></div>
             <div class="icon-circle" style="color: #555;"><i class="fas fa-headset"></i></div>
-            <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile">
+            <img id="headerProfilePic" src="https://ui-avatars.com/api/?name=Guest&background=random" alt="Profile">
         </div>
     </div>
 
-    <!-- Grid Categories (សល់តែ ៣) -->
+    <!-- Main Content App -->
     <div class="categories-grid">
-        <div class="category-card active" onclick="selectPlatform('facebook', this)">
-            <i class="fab fa-facebook" style="color: #1877f2;"></i> Facebook
-        </div>
-        <div class="category-card" onclick="selectPlatform('tiktok', this)">
-            <i class="fab fa-tiktok" style="color: black;"></i> TikTok
-        </div>
-        <div class="category-card" onclick="selectPlatform('telegram', this)">
-            <i class="fab fa-telegram" style="color: #0088cc;"></i> Telegram
-        </div>
+        <div class="category-card active" onclick="selectPlatform('facebook', this)"><i class="fab fa-facebook" style="color: #1877f2;"></i> Facebook</div>
+        <div class="category-card" onclick="selectPlatform('tiktok', this)"><i class="fab fa-tiktok" style="color: black;"></i> TikTok</div>
+        <div class="category-card" onclick="selectPlatform('telegram', this)"><i class="fab fa-telegram" style="color: #0088cc;"></i> Telegram</div>
     </div>
 
-    <!-- Tabs -->
     <div class="tabs-container">
         <button class="tab-btn active"><i class="fas fa-shopping-cart"></i> New Order</button>
         <button class="tab-btn inactive"><i class="fas fa-star"></i> Mass order</button>
     </div>
 
-    <!-- Form -->
     <div class="form-section">
         <div class="input-group">
             <input type="text" class="input-field" placeholder="🔍 Search...">
         </div>
-
         <div class="input-group">
             <label><i class="fas fa-th-large" style="color: #3b82f6;"></i> Category</label>
             <select id="category-select" class="input-field select-field" onchange="updateServices()"></select>
         </div>
-
         <div class="input-group">
             <label><i class="fas fa-box" style="color: #3b82f6;"></i> Service</label>
             <select id="service-select" class="input-field select-field"></select>
         </div>
-
         <div class="input-group">
             <label>Link</label>
             <input type="url" class="input-field" placeholder="https://...">
         </div>
-
         <div class="input-group">
             <label>Quantity</label>
             <input type="number" class="input-field" placeholder="Enter quantity...">
@@ -168,99 +188,160 @@
         </div>
     </div>
 
-    <!-- FAB Chat -->
     <div class="fab-chat"><i class="fas fa-comment-dots"></i></div>
 
     <script>
-        // មុខងារបើក/បិទ Sidebar Menu
+        /* ================= Menu Logic ================= */
         function toggleMenu() {
-            const sidebar = document.getElementById('sidebarMenu');
-            const overlay = document.getElementById('sidebarOverlay');
-            sidebar.classList.toggle('active');
-            overlay.classList.toggle('active');
+            document.getElementById('sidebarMenu').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
         }
 
-        const appData = {
-            facebook: {
-                categories: [
-                    { id: 'fb_followers', name: 'Facebook - Followers [ Real Account ]' },
-                    { id: 'fb_likes', name: 'Facebook - Page/Post Likes' },
-                    { id: 'fb_views', name: 'Facebook - Video Views' }
-                ],
-                services: {
-                    fb_followers: ['16984 - Facebook - All Type Profile/Page', '16985 - VIP Real Followers (Fast)'],
-                    fb_likes: ['17001 - Cheap Post Likes', '17002 - Premium Page Likes'],
-                    fb_views: ['18001 - Video Views (High Retention)', '18002 - Reel Views']
-                }
-            },
-            tiktok: {
-                categories: [
-                    { id: 'tt_views', name: 'TikTok - Views' },
-                    { id: 'tt_followers', name: 'TikTok - Followers' }
-                ],
-                services: {
-                    tt_views: ['20001 - Super Fast Views (1M/Day)', '20002 - Organic Views'],
-                    tt_followers: ['21001 - Real Active Followers', '21002 - Cheap Followers (Bot)']
-                }
-            },
-            telegram: {
-                categories: [
-                    { id: 'tg_members', name: 'Telegram - Group/Channel Members' },
-                    { id: 'tg_views', name: 'Telegram - Post Views' }
-                ],
-                services: {
-                    tg_members: ['30001 - Global Members (No Drop)', '30002 - Targeted Country Members'],
-                    tg_views: ['31001 - Auto Views (Last 5 Posts)', '31002 - Single Post Views']
-                }
+        /* ================= Auth & LocalStorage Logic ================= */
+        // ពិនិត្យពេលបើក App ថាតើមានគណនីរក្សាទុកក្នុង LocalStorage ដែរឬទេ
+        window.onload = () => {
+            selectPlatform('facebook', document.querySelector('.category-card'));
+            checkLoginState();
+        };
+
+        function openAuthModal(type) {
+            toggleMenu(); // បិទ Menu វិញពេលចុច
+            document.getElementById('authModal').classList.add('active');
+            switchAuthView(type);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+            // លុបអក្សរចេញពីប្រអប់វាយពេលបិទ
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPass').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPass').value = '';
+            document.getElementById('regConfirmPass').value = '';
+        }
+
+        function switchAuthView(view) {
+            if(view === 'signup') {
+                document.getElementById('signInCard').classList.add('hidden');
+                document.getElementById('signUpCard').classList.remove('hidden');
+            } else {
+                document.getElementById('signUpCard').classList.add('hidden');
+                document.getElementById('signInCard').classList.remove('hidden');
             }
+        }
+
+        // មុខងារ Sign Up (រក្សាទុកក្នុង LocalStorage)
+        function processSignUp() {
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+            const confirmPass = document.getElementById('regConfirmPass').value;
+
+            if(!email || !pass) {
+                alert("សូមបំពេញអ៊ីមែល និងលេខកូដសម្ងាត់ឲ្យបានត្រឹមត្រូវ!");
+                return;
+            }
+            if(pass !== confirmPass) {
+                alert("លេខកូដសម្ងាត់មិនដូចគ្នាទេ!");
+                return;
+            }
+
+            // រក្សាទុកទិន្នន័យ (ក្នុងជាក់ស្តែងគេប្រើ Database តែនេះជា LocalApp ប្រើ Storage)
+            localStorage.setItem('savedEmail', email);
+            localStorage.setItem('savedPass', pass);
+            
+            alert("បង្កើតគណនីបានជោគជ័យ! អ្នកត្រូវបាន Login ចូលដោយស្វ័យប្រវត្តិ។");
+            setLoggedInState(email);
+            closeAuthModal();
+        }
+
+        // មុខងារ Sign In (ផ្ទៀងផ្ទាត់ជាមួយ LocalStorage)
+        function processSignIn() {
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPass').value;
+            
+            const savedEmail = localStorage.getItem('savedEmail');
+            const savedPass = localStorage.getItem('savedPass');
+
+            if(email === savedEmail && pass === savedPass) {
+                setLoggedInState(email);
+                closeAuthModal();
+            } else {
+                alert("អ៊ីមែល ឬ លេខកូដសម្ងាត់មិនត្រឹមត្រូវ! (អាចសាកល្បងចុះឈ្មោះសិន)");
+            }
+        }
+
+        // មុខងារ Log Out
+        function handleLogout() {
+            if(confirm("តើអ្នកពិតជាចង់ចាកចេញមែនទេ?")) {
+                localStorage.removeItem('isLoggedIn');
+                checkLoginState();
+                toggleMenu();
+            }
+        }
+
+        // កំណត់ UI ពេលកំពុង Login 
+        function setLoggedInState(email) {
+            localStorage.setItem('isLoggedIn', 'true');
+            checkLoginState();
+        }
+
+        // ពិនិត្យ State និងផ្លាស់ប្តូរ UI
+        function checkLoginState() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const savedEmail = localStorage.getItem('savedEmail') || 'Guest';
+
+            const btnOpenAuth = document.getElementById('btnOpenAuth');
+            const btnLogout = document.getElementById('btnLogout');
+            const emailDisplay = document.getElementById('userEmailDisplay');
+            const profilePic = document.getElementById('headerProfilePic');
+
+            if(isLoggedIn) {
+                btnOpenAuth.classList.add('hidden'); // លាក់ប៊ូតុង Sign In
+                btnLogout.classList.remove('hidden'); // បង្ហាញប៊ូតុង Log out
+                emailDisplay.textContent = savedEmail; // បង្ហាញអ៊ីមែលលើ Menu
+                profilePic.src = `https://ui-avatars.com/api/?name=${savedEmail}&background=1e61eb&color=fff`;
+            } else {
+                btnOpenAuth.classList.remove('hidden');
+                btnLogout.classList.add('hidden');
+                emailDisplay.textContent = 'Please Sign In';
+                profilePic.src = `https://ui-avatars.com/api/?name=Guest&background=random`;
+            }
+        }
+
+        /* ================= App Data & UI Logic (ដដែល) ================= */
+        const appData = {
+            facebook: { categories: [{ id: 'fb_followers', name: 'Facebook - Followers' }, { id: 'fb_likes', name: 'Facebook - Likes' }], services: { fb_followers: ['16984 - Facebook - All Type', '16985 - VIP Real Followers'], fb_likes: ['17001 - Cheap Post Likes'] } },
+            tiktok: { categories: [{ id: 'tt_views', name: 'TikTok - Views' }], services: { tt_views: ['20001 - Super Fast Views'] } },
+            telegram: { categories: [{ id: 'tg_members', name: 'Telegram - Members' }], services: { tg_members: ['30001 - Global Members'] } }
         };
 
         function selectPlatform(platform, element) {
             document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
             element.classList.add('active');
-
             const categorySelect = document.getElementById('category-select');
             categorySelect.innerHTML = ''; 
-
-            const categories = appData[platform].categories;
-            categories.forEach(cat => {
-                let option = document.createElement('option');
-                option.value = cat.id;
-                option.textContent = cat.name;
-                categorySelect.appendChild(option);
+            appData[platform].categories.forEach(cat => {
+                let option = document.createElement('option'); option.value = cat.id; option.textContent = cat.name; categorySelect.appendChild(option);
             });
-
             updateServices(platform);
         }
 
         function updateServices(platformOverride = null) {
-            const categorySelect = document.getElementById('category-select');
-            const serviceSelect = document.getElementById('service-select');
-            serviceSelect.innerHTML = ''; 
-
-            const selectedCategoryId = categorySelect.value;
-            
-            let currentPlatform = platformOverride;
-            if (!currentPlatform) {
-                if(appData.facebook.services[selectedCategoryId]) currentPlatform = 'facebook';
-                else if(appData.tiktok.services[selectedCategoryId]) currentPlatform = 'tiktok';
-                else if(appData.telegram.services[selectedCategoryId]) currentPlatform = 'telegram';
+            const catId = document.getElementById('category-select').value;
+            const srvSelect = document.getElementById('service-select');
+            srvSelect.innerHTML = ''; 
+            let platform = platformOverride;
+            if (!platform) {
+                if(appData.facebook.services[catId]) platform = 'facebook';
+                else if(appData.tiktok.services[catId]) platform = 'tiktok';
+                else if(appData.telegram.services[catId]) platform = 'telegram';
             }
-
-            if (currentPlatform && appData[currentPlatform].services[selectedCategoryId]) {
-                const services = appData[currentPlatform].services[selectedCategoryId];
-                services.forEach(srv => {
-                    let option = document.createElement('option');
-                    option.value = srv;
-                    option.textContent = srv;
-                    serviceSelect.appendChild(option);
+            if (platform && appData[platform].services[catId]) {
+                appData[platform].services[catId].forEach(srv => {
+                    let option = document.createElement('option'); option.value = srv; option.textContent = srv; srvSelect.appendChild(option);
                 });
             }
         }
-
-        window.onload = () => {
-            selectPlatform('facebook', document.querySelector('.category-card'));
-        };
     </script>
 </body>
 </html>
