@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Mini App Service</title>
-    <!-- បញ្ចូល Font 'Poppins' ពី Google Fonts ដើម្បីឲ្យអក្សរស្អាត -->
+    <title>3D Mini App Service - TikTok</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -20,9 +19,8 @@
             --inset-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
         }
 
-        /* ប្រើ Font Poppins សម្រាប់ App ទាំងមូល */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 80px; overflow-x: hidden; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 100px; overflow-x: hidden; }
 
         /* Header */
         .header {
@@ -33,9 +31,10 @@
         }
         .menu-btn { background: rgba(255, 255, 255, 0.2); border: none; color: white; padding: 10px 12px; border-radius: 12px; font-size: 1.2rem; cursor: pointer; transition: 0.3s; }
         .menu-btn:active { transform: scale(0.9); }
-        .header-icons { display: flex; gap: 12px; align-items: center; }
+        .header-icons { display: flex; gap: 10px; align-items: center; }
         .header-icons .icon-circle { width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
         .header-icons img { width: 35px; height: 35px; border-radius: 50%; border: 2px solid white; object-fit: cover; }
+        .flag-icon { font-size: 1.2rem; display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: white; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
 
         /* Sidebar Menu */
         .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px); z-index: 999; opacity: 0; pointer-events: none; transition: 0.3s ease; }
@@ -54,32 +53,32 @@
         .logout-btn { background: #ffebee; color: #d32f2f; margin-top: auto; }
         .logout-btn i { color: #d32f2f; }
 
-        /* --- Auth Modal Styling កែថ្មីឲ្យស្អាត --- */
+        /* Auth Modal */
         .auth-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 1001; display: none; justify-content: center; align-items: center; padding: 20px; }
         .auth-modal.active { display: flex; }
         .auth-card { background: var(--bg-color); width: 100%; max-width: 360px; padding: 35px 25px; border-radius: 24px; box-shadow: var(--shadow-3d); position: relative; display: flex; flex-direction: column; gap: 18px; }
         .auth-card h3 { text-align: center; color: var(--primary-blue); font-size: 1.6rem; font-weight: 600; margin-bottom: 5px; }
         .auth-card .close-auth { position: absolute; top: 15px; right: 15px; background: var(--bg-color); box-shadow: var(--shadow-3d); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; color: #555; cursor: pointer; transition: 0.3s; }
-        .auth-card .close-auth:active { box-shadow: var(--inset-shadow); }
-        
-        /* Input ជាមួយ Icon */
         .auth-input-wrapper { position: relative; width: 100%; }
-        .auth-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1rem; transition: 0.3s; }
-        .auth-input-wrapper input { width: 100%; padding: 15px 15px 15px 45px; border: none; border-radius: 14px; background: var(--bg-color); box-shadow: var(--inset-shadow); outline: none; font-size: 0.9rem; transition: 0.3s; color: var(--text-main); font-weight: 400; }
-        .auth-input-wrapper input:focus { box-shadow: inset 6px 6px 10px #d1d9e6, inset -6px -6px 10px #ffffff; background: #fff; }
-        .auth-input-wrapper input:focus + i { color: var(--primary-blue); }
+        .auth-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1rem; }
+        .auth-input-wrapper input { width: 100%; padding: 15px 15px 15px 45px; border: none; border-radius: 14px; background: var(--bg-color); box-shadow: var(--inset-shadow); outline: none; font-size: 0.9rem; color: var(--text-main); }
+        .auth-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; font-weight: 600; font-size: 1rem; cursor: pointer; background: linear-gradient(135deg, var(--primary-blue), var(--light-blue)); color: white; box-shadow: 0 8px 15px rgba(30, 97, 235, 0.3); transition: 0.3s; margin-top: 5px; }
+        .switch-auth { text-align: center; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; margin-top: 10px; }
+        .switch-auth span { color: var(--primary-blue); font-weight: 600; }
 
-        .auth-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; font-weight: 600; font-size: 1rem; cursor: pointer; background: linear-gradient(135deg, var(--primary-blue), var(--light-blue)); color: white; box-shadow: 0 8px 15px rgba(30, 97, 235, 0.3); transition: 0.3s; margin-top: 5px; letter-spacing: 0.5px; }
-        .auth-btn:active { transform: translateY(2px); box-shadow: 0 4px 10px rgba(30, 97, 235, 0.2); }
-        .switch-auth { text-align: center; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; margin-top: 10px; font-weight: 400; }
-        .switch-auth span { color: var(--primary-blue); font-weight: 600; text-decoration: none; }
+        /* Fund Modal (ABA KHQR) */
+        .fund-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 1002; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .fund-modal.active { display: flex; }
+        .fund-card { background: var(--bg-color); width: 100%; max-width: 350px; padding: 30px 20px; border-radius: 24px; box-shadow: var(--shadow-3d); position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .qr-box { background: white; padding: 15px; border-radius: 16px; box-shadow: var(--inset-shadow); }
+        .qr-box img { width: 180px; height: 180px; object-fit: contain; border-radius: 8px; }
+        .tg-confirm-btn { background: #0088cc; color: white; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3); }
 
-        /* App Main Content Elements */
-        /* ប្ដូរពី ៣ ជួរ មកត្រឹម ២ ជួរ ព្រោះលុប Telegram ចេញ */
-        .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 20px; }
-        .category-card { background-color: var(--card-bg); padding: 18px 5px; border-radius: 18px; text-align: center; font-weight: 500; font-size: 0.9rem; color: var(--text-main); box-shadow: var(--shadow-3d); transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .category-card i { font-size: 1.8rem; }
-        .category-card.active { box-shadow: var(--inset-shadow); color: var(--primary-blue); background-color: #eef2fa; }
+        /* TikTok Service Card (មានតែ TikTok មួយគត់) */
+        .categories-grid { display: grid; grid-template-columns: 1fr; gap: 15px; padding: 20px; }
+        .category-card { background-color: var(--card-bg); padding: 20px; border-radius: 18px; text-align: center; font-weight: 600; font-size: 1.1rem; color: var(--text-main); box-shadow: var(--shadow-3d); display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .category-card i { font-size: 2rem; color: black; }
+        .category-card { box-shadow: var(--inset-shadow); color: var(--primary-blue); background-color: #eef2fa; }
 
         .tabs-container { display: flex; gap: 15px; padding: 0 20px; margin-bottom: 20px; }
         .tab-btn { flex: 1; padding: 14px; border-radius: 14px; border: none; font-weight: 600; font-size: 0.95rem; cursor: pointer; box-shadow: var(--shadow-3d); transition: 0.3s; }
@@ -89,19 +88,22 @@
         .form-section { padding: 0 20px; display: flex; flex-direction: column; gap: 18px; }
         .input-group { display: flex; flex-direction: column; gap: 8px; }
         .input-group label { font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; color: #555; }
-        .input-field { width: 100%; padding: 16px; border: none; border-radius: 14px; background: var(--bg-color); box-shadow: var(--inset-shadow); outline: none; font-size: 0.95rem; transition: 0.3s; font-weight: 400; }
+        .input-field { width: 100%; padding: 16px; border: none; border-radius: 14px; background: var(--bg-color); box-shadow: var(--inset-shadow); outline: none; font-size: 0.95rem; }
         .select-field { appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); background-repeat: no-repeat; background-position-x: 95%; background-position-y: 50%; }
         .note-text { font-size: 0.8rem; color: var(--text-muted); margin-top: -5px; padding-left: 5px; }
 
-        .fab-chat { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-blue), var(--light-blue)); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; box-shadow: 0 10px 20px rgba(30, 97, 235, 0.4); cursor: pointer; z-index: 100; transition: 0.3s; }
-        .fab-chat:hover { transform: scale(1.05); }
+        /* ប៊ូតុងទិញនៅខាងក្រោម (Submit / Buy Button) */
+        .buy-action-section { padding: 25px 20px; display: flex; flex-direction: column; gap: 10px; }
+        .buy-now-btn { width: 100%; padding: 16px; border-radius: 16px; border: none; font-weight: 700; font-size: 1.1rem; cursor: pointer; background: linear-gradient(135deg, #22c55e, #16a34a); color: white; box-shadow: 0 10px 20px rgba(34, 197, 94, 0.4); transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .buy-now-btn:active { transform: scale(0.98); box-shadow: 0 5px 10px rgba(34, 197, 94, 0.3); }
+
+        .fab-chat { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-blue), var(--light-blue)); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; box-shadow: 0 10px 20px rgba(30, 97, 235, 0.4); cursor: pointer; z-index: 100; }
         
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <!-- ផ្ទាំងខាងក្រោយសម្រាប់ Menu -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMenu()"></div>
 
     <!-- Sidebar Menu -->
@@ -114,7 +116,7 @@
             <button class="sidebar-item" id="btnOpenAuth" onclick="openAuthModal('signin')">
                 <i class="fas fa-sign-in-alt"></i> Sign up & Sign in
             </button>
-            <a href="#" class="sidebar-item"><i class="fas fa-wallet"></i> Add fund</a>
+            <button class="sidebar-item" onclick="openFundModal()"><i class="fas fa-wallet"></i> Add fund</button>
             <a href="#" class="sidebar-item"><i class="fas fa-headset"></i> Contact support</a>
             <a href="#" class="sidebar-item" id="btnOrderHistory"><i class="fas fa-history"></i> Order history</a>
             <button class="sidebar-item logout-btn hidden" id="btnLogout" onclick="handleLogout()">
@@ -123,13 +125,11 @@
         </div>
     </div>
 
-    <!-- Auth Modal (ផ្ទាំងចុះឈ្មោះ/ចូលគណនីដែលបានកែឲ្យស្អាត) -->
+    <!-- Auth Modal -->
     <div class="auth-modal" id="authModal">
-        <!-- ផ្ទាំង Sign In -->
         <div class="auth-card" id="signInCard">
             <button class="close-auth" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
             <h3>Sign In</h3>
-            
             <div class="auth-input-wrapper">
                 <input type="email" id="loginEmail" placeholder="Email Address">
                 <i class="fas fa-envelope"></i>
@@ -138,16 +138,13 @@
                 <input type="password" id="loginPass" placeholder="Password">
                 <i class="fas fa-lock"></i>
             </div>
-            
             <button class="auth-btn" onclick="processSignIn()">Sign In</button>
             <p class="switch-auth" onclick="switchAuthView('signup')">Don't have an account? <span>Sign Up</span></p>
         </div>
 
-        <!-- ផ្ទាំង Sign Up -->
         <div class="auth-card hidden" id="signUpCard">
             <button class="close-auth" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
             <h3>Sign Up</h3>
-            
             <div class="auth-input-wrapper">
                 <input type="email" id="regEmail" placeholder="Email (e.g. example@gmail.com)">
                 <i class="fas fa-envelope"></i>
@@ -160,30 +157,42 @@
                 <input type="password" id="regConfirmPass" placeholder="Confirm Password">
                 <i class="fas fa-check-circle"></i>
             </div>
-            
             <button class="auth-btn" onclick="processSignUp()">Create Account</button>
             <p class="switch-auth" onclick="switchAuthView('signin')">Already have an account? <span>Sign In</span></p>
         </div>
     </div>
 
-    <!-- Header -->
+    <!-- Add Fund Modal (ABA KHQR) -->
+    <div class="fund-modal" id="fundModal">
+        <div class="fund-card">
+            <button class="close-auth" onclick="closeFundModal()"><i class="fas fa-times"></i></button>
+            <h3 style="color: #005c7e; font-size: 1.4rem;">ABA KHQR Payment</h3>
+            <p style="font-size: 0.85rem; color: #666;">សូមស្កេន QR ខាងក្រោមដើម្បីបញ្ចូលទឹកប្រាក់</p>
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=ABA_KHQR_SAMPLE" alt="ABA QR Code">
+            </div>
+            <p style="font-size: 0.85rem; font-weight: 600; color: #333;">ឈ្មោះគណនី៖ YOUR NAME (ABA)</p>
+            <a href="https://t.me/your_telegram_username" target="_blank" class="tg-confirm-btn">
+                <i class="fab fa-telegram-plane"></i> ផ្ញើវិក្កយបត្រមក Admin
+            </a>
+        </div>
+    </div>
+
+    <!-- Header (មានទង់ជាតិខ្មែរ 🇰🇭) -->
     <div class="header">
         <button class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
         <div class="header-icons">
+            <div class="flag-icon" title="Cambodia">🇰🇭</div>
             <div class="icon-circle" style="color: red;"><i class="fab fa-youtube"></i></div>
             <div class="icon-circle" style="color: orange;"><i class="fas fa-coins"></i></div>
-            <div class="icon-circle" style="color: #555;"><i class="fas fa-headset"></i></div>
             <img id="headerProfilePic" src="https://ui-avatars.com/api/?name=Guest&background=random" alt="Profile">
         </div>
     </div>
 
-    <!-- Main Content App (ដក Telegram ចេញ សល់តែ ២) -->
+    <!-- TikTok Service Only -->
     <div class="categories-grid">
-        <div class="category-card active" onclick="selectPlatform('facebook', this)">
-            <i class="fab fa-facebook" style="color: #1877f2;"></i> Facebook
-        </div>
-        <div class="category-card" onclick="selectPlatform('tiktok', this)">
-            <i class="fab fa-tiktok" style="color: black;"></i> TikTok
+        <div class="category-card">
+            <i class="fab fa-tiktok"></i> TikTok Services
         </div>
     </div>
 
@@ -206,27 +215,40 @@
         </div>
         <div class="input-group">
             <label>Link</label>
-            <input type="url" class="input-field" placeholder="https://...">
+            <input type="url" class="input-field" placeholder="https://tiktok.com/...">
         </div>
         <div class="input-group">
             <label>Quantity</label>
-            <input type="number" class="input-field" placeholder="Enter quantity...">
+            <input type="number" id="orderQuantity" class="input-field" placeholder="Enter quantity...">
             <span class="note-text">Min: 10 - Max: 1,000,000</span>
         </div>
+    </div>
+
+    <!-- ប៊ូតុងទិញនៅខាងក្រោម (Buy Now Button) -->
+    <div class="buy-action-section">
+        <button class="buy-now-btn" onclick="submitOrder()">
+            <i class="fas fa-cart-plus"></i> ទិញឥឡូវនេះ (Submit Order)
+        </button>
     </div>
 
     <div class="fab-chat"><i class="fas fa-comment-dots"></i></div>
 
     <script>
-        /* ================= Menu Logic ================= */
         function toggleMenu() {
             document.getElementById('sidebarMenu').classList.toggle('active');
             document.getElementById('sidebarOverlay').classList.toggle('active');
         }
 
-        /* ================= Auth & LocalStorage Logic ================= */
+        function openFundModal() {
+            toggleMenu();
+            document.getElementById('fundModal').classList.add('active');
+        }
+        function closeFundModal() {
+            document.getElementById('fundModal').classList.remove('active');
+        }
+
         window.onload = () => {
-            selectPlatform('facebook', document.querySelector('.category-card'));
+            initTikTokCategories();
             checkLoginState();
         };
 
@@ -238,11 +260,6 @@
 
         function closeAuthModal() {
             document.getElementById('authModal').classList.remove('active');
-            document.getElementById('loginEmail').value = '';
-            document.getElementById('loginPass').value = '';
-            document.getElementById('regEmail').value = '';
-            document.getElementById('regPass').value = '';
-            document.getElementById('regConfirmPass').value = '';
         }
 
         function switchAuthView(view) {
@@ -271,8 +288,7 @@
 
             localStorage.setItem('savedEmail', email);
             localStorage.setItem('savedPass', pass);
-            
-            alert("បង្កើតគណនីបានជោគជ័យ! អ្នកត្រូវបាន Login ចូលដោយស្វ័យប្រវត្តិ។");
+            alert("បង្កើតគណនីបានជោគជ័យ!");
             setLoggedInState(email);
             closeAuthModal();
         }
@@ -280,7 +296,6 @@
         function processSignIn() {
             const email = document.getElementById('loginEmail').value;
             const pass = document.getElementById('loginPass').value;
-            
             const savedEmail = localStorage.getItem('savedEmail');
             const savedPass = localStorage.getItem('savedPass');
 
@@ -288,7 +303,7 @@
                 setLoggedInState(email);
                 closeAuthModal();
             } else {
-                alert("អ៊ីមែល ឬ លេខកូដសម្ងាត់មិនត្រឹមត្រូវ! (អាចសាកល្បងចុះឈ្មោះសិន)");
+                alert("អ៊ីមែល ឬ លេខកូដសម្ងាត់មិនត្រឹមត្រូវ!");
             }
         }
 
@@ -308,7 +323,6 @@
         function checkLoginState() {
             const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
             const savedEmail = localStorage.getItem('savedEmail') || 'Guest';
-
             const btnOpenAuth = document.getElementById('btnOpenAuth');
             const btnLogout = document.getElementById('btnLogout');
             const emailDisplay = document.getElementById('userEmailDisplay');
@@ -327,53 +341,55 @@
             }
         }
 
-        /* ================= App Data & UI Logic (ដក Telegram) ================= */
-        const appData = {
-            facebook: { 
-                categories: [{ id: 'fb_followers', name: 'Facebook - Followers' }, { id: 'fb_likes', name: 'Facebook - Likes' }], 
-                services: { fb_followers: ['16984 - Facebook - All Type', '16985 - VIP Real Followers'], fb_likes: ['17001 - Cheap Post Likes'] } 
-            },
-            tiktok: { 
-                categories: [{ id: 'tt_views', name: 'TikTok - Views' }], 
-                services: { tt_views: ['20001 - Super Fast Views'] } 
+        // TikTok Data Only
+        const tiktokData = {
+            categories: [
+                { id: 'tt_views', name: 'TikTok - Views' },
+                { id: 'tt_followers', name: 'TikTok - Followers' },
+                { id: 'tt_likes', name: 'TikTok - Likes' }
+            ],
+            services: {
+                tt_views: ['20001 - Super Fast Views (1M/Day)', '20002 - Organic Views'],
+                tt_followers: ['21001 - Real Active Followers', '21002 - Cheap Followers'],
+                tt_likes: ['22001 - Fast Video Likes', '22002 - High Quality Likes']
             }
         };
 
-        function selectPlatform(platform, element) {
-            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
-            element.classList.add('active');
-            
+        function initTikTokCategories() {
             const categorySelect = document.getElementById('category-select');
             categorySelect.innerHTML = ''; 
-            
-            appData[platform].categories.forEach(cat => {
+            tiktokData.categories.forEach(cat => {
                 let option = document.createElement('option'); 
                 option.value = cat.id; 
                 option.textContent = cat.name; 
                 categorySelect.appendChild(option);
             });
-            updateServices(platform);
+            updateServices();
         }
 
-        function updateServices(platformOverride = null) {
+        function updateServices() {
             const catId = document.getElementById('category-select').value;
             const srvSelect = document.getElementById('service-select');
             srvSelect.innerHTML = ''; 
-            
-            let platform = platformOverride;
-            if (!platform) {
-                if(appData.facebook.services[catId]) platform = 'facebook';
-                else if(appData.tiktok.services[catId]) platform = 'tiktok';
-            }
-            
-            if (platform && appData[platform].services[catId]) {
-                appData[platform].services[catId].forEach(srv => {
+            if (tiktokData.services[catId]) {
+                tiktokData.services[catId].forEach(srv => {
                     let option = document.createElement('option'); 
                     option.value = srv; 
                     option.textContent = srv; 
                     srvSelect.appendChild(option);
                 });
             }
+        }
+
+        // មុខងារពេលចុចប៊ូតុងទិញខាងក្រោម
+        function submitOrder() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if(!isLoggedIn) {
+                alert("សូម Sign in ចូលគណនីរបស់អ្នកជាមុនសិន មុននឹងทำการទិញ!");
+                openAuthModal('signin');
+                return;
+            }
+            alert("បញ្ជាទិញ (Order) បានជោគជ័យបង!");
         }
     </script>
 </body>
